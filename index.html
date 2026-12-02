@@ -40,6 +40,8 @@ footer{text-align:center;font-size:13px;color:#6b7280;padding:0 16px 30px}
 <label for="loc">Site location</label><input id="loc" name="site_location" placeholder="Barangay / street, city" required>
 <div class="row"><div><label for="area">Total floor area (sqm)</label><input id="area" name="floor_area_sqm" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 120" required></div>
 <div><label for="svc">Type of floor</label><select id="svc" name="floor_type"><option>Concrete</option><option>Wood</option><option>Marble</option><option>Not sure yet</option></select></div></div>
+<label for="finish">Type of finish you want</label>
+<select id="finish" name="finish_type"></select>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
 <input type="hidden" name="_subject" value="New quotation request - J3 landing page">
 <button type="submit">Send My Free Quote Request</button>
@@ -50,6 +52,24 @@ footer{text-align:center;font-size:13px;color:#6b7280;padding:0 16px 30px}
 <p class="contact">Prefer to talk? Call or text<br><a href="tel:+639772740276">0977 274 0276</a> &middot; <a href="tel:+639382566914">0938 256 6914</a><br><a href="mailto:j3floor@gmail.com">j3floor@gmail.com</a></p>
 </main>
 <footer>&copy; J3 Floor Polishing Services &middot; Transforming floors, one polish at a time.</footer>
+<script>
+(function(){
+  var finishes={
+    "Concrete":["Gloss (high shine)","Semi-gloss (light shine)","Matte (Soft, natural look)","Grind Only","Not sure yet, please advise"],
+    "Wood":["Gloss (polyurethane finish)","Matte (sealer finish)"],
+    "Marble":["Gloss (restoration & polishing)"],
+    "Not sure yet":["Not sure yet, please advise"]
+  };
+  var type=document.getElementById('svc'), fin=document.getElementById('finish');
+  function fill(){
+    var list=finishes[type.value]||finishes["Not sure yet"];
+    fin.innerHTML='';
+    list.forEach(function(t){var o=document.createElement('option');o.textContent=t;fin.appendChild(o);});
+    if(type.value==="Concrete"){fin.selectedIndex=list.length-1;}
+  }
+  type.addEventListener('change',fill);fill();
+})();
+</script>
 <script>
 var f=document.getElementById('f');
 f.addEventListener('submit',function(e){
